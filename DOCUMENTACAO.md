@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| **Versão do documento** | 1.1 |
-| **Data** | 09/11/2026 |
+| **Versão do documento** | 1.3 |
+| **Data** | 11/12/2026 |
 | **Autor(es)** | Daniel (GV5 Assessoria) |
 | **Status** | Em revisão |
 | **Aprovado por** | A confirmar |
@@ -14,6 +14,8 @@
 |---|---|---|---|
 | 1.0 | 09/11/2026 | Daniel | Criação do documento a partir do código do commit `9accc09` (visual pronto, com blog e formulário). |
 | 1.1 | 09/11/2026 | Daniel | E-01/S01 obrigações do site: `/privacidade`, `/termos`, 404, `robots.txt` (com robôs de IA), `sitemap.xml` com os posts, `llms.txt`, canonical e Open Graph em todas as páginas e por post, imagem de compartilhamento e ícones em `public/essenciais/`, schema (ProfessionalService + FAQPage na home, BlogPosting + BreadcrumbList nos posts), blog renderizado no servidor com revalidação de 5 min e HTML sanitizado, "Leia também", banner de cookies + GTM após aceite, eventos `clique_whatsapp` e `envio_formulario` com UTM, UTM enviada junto do lead, headers de segurança/CSP, rodapé com links legais e âncoras absolutas, aviso de privacidade no formulário. Testado: `tsc`, `build`, CT-100 a CT-303 no `next start`. SQL: nenhum. |
+| 1.2 | 11/12/2026 | Daniel | E-02: página `/portfolio` (cases Lig-Lig, San Félix, Pierry Costela, IA da Dejoni e 7 vídeos, do `portfolio-gv5-site.zip`), link "Portfólio" no cabeçalho (desktop, pílula no celular e menu), rodapé, seção Clientes e sitemap. Modo leve para celular fraco (ex.: Galaxy J5): faíscas sem `shadowBlur`, 30 fps, desligadas em aparelho com ≤4 núcleos/≤2 GB ou menos movimento; sem `backdrop-filter` nem fundo fixo abaixo de 900 px; entrada ao rolar com IntersectionObserver; efeitos com blur/sombra pulsando parados no celular; imagens grandes reduzidas (lmPasteis 17 MB → 304 KB); vídeos recomprimidos em 480p (12,6 → 5,8 MB), só tocam na tela e não tocam sozinhos em aparelho fraco. Instagram preenchido (`@gv5assessoria`, P-03). Testado: `tsc`, `build`, prévia no celular e PC. SQL: nenhum. |
+| 1.3 | 11/12/2026 | Daniel | E-02: identidade nova no site todo (a do portfólio): fundo preto neutro no lugar do azul-marinho, vermelho `#ED3340`, Archivo Black nos títulos e Montserrat no texto (`src/lib/fontes.ts`, servidas pelo próprio site), logo em vetor (`components/layout/Logo`) no cabeçalho, rodapé, Hero e Método; `logo.png` e ícones de `public/essenciais/` refeitos com o 5 da marca. Verde do WhatsApp mantido. Testado: `tsc`, `build`, prévia no celular e PC. SQL: nenhum. |
 
 ---
 
@@ -120,7 +122,16 @@ Landing page da própria GV5 Assessoria (Next.js 16, App Router, sem login). Apr
 
 ### 2.8 Evoluções planejadas
 
-**Em andamento:** E-01/S01 entregue; faltam os dados das pendências abaixo.
+**Em andamento:** E-01/S01 e E-02 entregues; faltam os dados das pendências da E-01.
+
+#### E-02 — Portfólio e site leve (pedido em 11/12/2026)
+
+| ID | Decisão | 
+|---|---|
+| D-04 | O portfólio vira rota do próprio site (`/portfolio`), com cabeçalho e rodapé do site, em vez do `index.html` solto do zip (o Next não serve `index.html` de pasta e a CSP bloquearia as fontes do Google). Mídia em `public/portfolio/`. |
+| D-05 | Alvo de desempenho: celular fraco (Galaxy J5: 4 núcleos, 1,5–2 GB, tela 360 px). Efeitos caros saem só no celular; o PC fica igual. |
+| D-07 | Identidade do portfólio vale para o site inteiro (pedido em 11/12/2026). Os nomes das variáveis `--navy*` ficaram para não mexer em todos os componentes; agora são pretos. |
+| D-06 | Textos novos no fechamento do portfólio ("Seu restaurante é o próximo case?", "Quero meu diagnóstico") e no botão "Ver portfólio completo" aguardam o ok do Daniel. |
 
 #### E-01 — Obrigações do site (aprovada em 09/11/2026)
 
@@ -133,7 +144,7 @@ Deixar o site pronto para publicar pelo checklist de landing page do Guia e pelo
 | D-03 | A origem da visita (UTM, gclid, fbclid) vai no corpo do `POST /api/lead` como `origem`, mas não é gravada: a RPC e a tabela do painel só têm os 5 campos. | — |
 | P-01 | Confirmar o domínio (`gv5assessoria.com.br`, tirado do README do repositório `gv5-assessoria`). | Publicação |
 | P-02 | Razão social exata do CNPJ 64.530.042/0001-17 (o site usa "GV5 Assessoria de Marketing Digital", que é o nome do rodapé). | Publicação |
-| P-03 | Perfil do Instagram (hoje o link vai para `instagram.com`). | — |
+| P-03 | ~~Perfil do Instagram~~ resolvido em 11/12/2026: `instagram.com/gv5assessoria` (do portfólio). | — |
 | P-04 | ID do GTM. | Medição |
 | P-05 | E-mail de contato para LGPD e endereço da sede (comarca do foro nos termos). | — |
 | P-06 | Gravar a origem do lead: criar colunas/parâmetros no GV5 Insight e repassar em `src/app/api/lead/route.ts`. | — |
@@ -174,6 +185,8 @@ Prioridade: Alta = conversão ou exigência legal; Média = SEO; Baixa = acabame
 | RF-03 | Página do artigo com data visível, capa, conteúdo sanitizado, CTA e "Leia também" | Média | `src/app/blog/[slug]/page.tsx:62` | Implementado |
 | RF-04 | Três últimos artigos na home, buscados no servidor | Média | `src/components/sections/BlogDestaque/index.tsx` | Implementado |
 | RF-05 | FAQ em acordeão | Baixa | `src/components/sections/Faq/index.tsx` | Implementado |
+| RF-06 | Página `/portfolio`: cases de tráfego com prints que abrem em tela cheia, IA no WhatsApp, vitrine de 7 vídeos e CTA | Alta | `src/app/portfolio/page.tsx`, `components/sections/PortfolioProva`, `PortfolioVitrine` | Implementado |
+| RF-07 | Link "Portfólio" no cabeçalho, menu do celular, rodapé e seção Clientes | Média | `src/components/layout/Cabecalho/index.tsx` | Implementado |
 | RF-50 | Formulário de diagnóstico com envio para `POST /api/lead` | Alta | `src/components/sections/FormularioInicial/index.tsx:113` | Implementado |
 | RF-51 | Rota de lead: honeypot, token, limite por IP, validação e gravação | Alta | `src/app/api/lead/route.ts:44` | Implementado |
 | RF-52 | Links de WhatsApp com mensagem pré-preenchida | Alta | `src/lib/site.ts:30` | Implementado |
@@ -223,6 +236,7 @@ Prioridade: Alta = conversão ou exigência legal; Média = SEO; Baixa = acabame
 | Rota | Arquivo | Indexável |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Sim |
+| `/portfolio` | `src/app/portfolio/page.tsx` | Sim |
 | `/blog` | `src/app/blog/page.tsx` | Sim |
 | `/blog/[slug]` | `src/app/blog/[slug]/page.tsx` | Sim |
 | `/privacidade`, `/termos` | `src/app/(legal)/` | Sim |
@@ -241,6 +255,7 @@ Prioridade: Alta = conversão ou exigência legal; Média = SEO; Baixa = acabame
 | RNF-03 | Segurança | Limite de 5 envios por minuto por IP no formulário | `src/app/api/lead/route.ts:9-10` | Alta |
 | RNF-04 | Desempenho | Páginas estáticas com revalidação de 300 s (home, blog, sitemap) | `revalidate = 300` | Média |
 | RNF-05 | Confiabilidade | Falha ou vazio no Supabase não quebra a página: blog mostra estado vazio, destaque some | `src/integrations/supabase/client.ts:28-58` | Média |
+| RNF-07 | Desempenho | Roda liso em celular fraco (Galaxy J5): sem `backdrop-filter`/fundo fixo < 900 px, faíscas leves ou desligadas, animação ao rolar por IntersectionObserver, vídeos só tocam visíveis | `global.css` (modo leve), `effects/Faiscas`, `hooks/useScrollAnimation.ts`, `PortfolioVitrine` | Alta |
 | RNF-06 | Acessibilidade | `lang="pt-BR"`, `aria-label` nos campos do formulário, foco visível nos componentes novos | `src/app/layout.tsx`, `FormularioInicial` | Baixa |
 
 ### 4.2 Conformidade com a LGPD
@@ -289,7 +304,7 @@ flowchart TD
 
 | Camada | Tecnologia |
 |---|---|
-| Front-end | Next.js 16.3.5, React 19.2.8, CSS Modules, anime.js 4, lucide-react, react-icons |
+| Front-end | Next.js 16.3.5, React 19.2.8, CSS Modules, anime.js 4, lucide-react, react-icons, next/font (Archivo Black, Montserrat) |
 | Back-end | Route Handler do Next (`/api/lead`) |
 | Banco | Supabase (PostgreSQL) do GV5 Insight, via `@supabase/supabase-js` 2 |
 | Conteúdo | `sanitize-html` 2 |
@@ -305,16 +320,18 @@ src/
 │   ├── layout.tsx, page.tsx, global.css, not-found.tsx, robots.ts, sitemap.ts
 │   ├── (legal)/privacidade/page.tsx, (legal)/termos/page.tsx
 │   ├── api/lead/route.ts
-│   └── blog/page.tsx, blog/[slug]/page.tsx (+ style.module.css)
+│   ├── blog/page.tsx, blog/[slug]/page.tsx (+ style.module.css)
+│   └── portfolio/page.tsx (+ style.module.css)
 ├── components/
 │   ├── effects/Faiscas/
 │   ├── layout/Cabecalho, Rodape, PaginaLegal, NaoEncontrada, Consentimento
-│   └── sections/BlogDestaque (index servidor + Conteudo cliente), Clientes, Faq (+ itens.ts), FormularioInicial, Hero, Metodo, Planos, QuemSomos, Servicos, TimeExclusivo
+│   └── sections/BlogDestaque (index servidor + Conteudo cliente), Clientes, Faq (+ itens.ts), FormularioInicial, Hero, Metodo, Planos, PortfolioProva, PortfolioVitrine, QuemSomos, Servicos, TimeExclusivo
 ├── hooks/useScrollAnimation.ts
 ├── integrations/supabase/client.ts
 └── lib/site.ts, origem.ts, sanitizarHtml.ts
 public/
 ├── essenciais/icone.png, icone-apple.png, compartilhamento.jpg
+├── portfolio/ (7 vídeos 480p + capas e prints)
 ├── cards/, clientes/, logo.png, hero.png, ...
 └── llms.txt
 ```
@@ -323,7 +340,7 @@ public/
 - Variáveis (só nomes): `LEADS_WEBHOOK_SECRET`, `NEXT_PUBLIC_GTM_ID` (opcional).
 - URL e chave anônima do Supabase estão no código (`src/integrations/supabase/client.ts:3-4`); a chave anônima é pública por natureza, quem protege é o RLS do painel.
 - Rodar: `npm install`, `npm run dev`. Conferir: `npx tsc --noEmit`, `npm run build`.
-- Imagens de `public/essenciais/` foram geradas com sharp a partir de `public/logo.png` (ícones) e `public/hero.png` (compartilhamento 1200×630).
+- Ícones de `public/essenciais/` e `public/logo.png` gerados com sharp a partir do vetor do 5 da marca (11/12/2026); `compartilhamento.jpg` (1200×630) vem de `public/hero.png`.
 
 ---
 
@@ -350,6 +367,8 @@ public/
 | CT-300 | RNF-01 | Headers | `curl -I /` | CSP, HSTS, X-Frame-Options, Referrer-Policy |
 | CT-301 | RF-150, RF-151 | Legais | Abrir `/privacidade` e `/termos` | Páginas com razão social, CNPJ e data |
 | CT-302 | RF-153, RF-154 | Links legais | Ver rodapé e formulário | Links para as duas páginas e aviso de privacidade |
+| CT-003 | RF-06, RF-07 | Portfólio | Tocar em "Portfólio" no cabeçalho do celular; tocar num relatório; rolar até os vídeos | Página abre; print em tela cheia fecha no X; só o vídeo visível toca (aparelho fraco: toca ao tocar) |
+| CT-304 | RNF-07 | Celular fraco | Abrir `/` com CPU 4x mais lenta no DevTools (360 px) | Rolagem sem travar; sem faíscas; nada desfocado animando |
 | CT-303 | RNF-02 | Sanitização | Post com `<script>` ou `onclick` | Some do HTML final |
 
 ---
@@ -363,6 +382,8 @@ public/
 | RF-03 | Artigo | CT-002, CT-303 | `src/app/blog/[slug]/page.tsx` | Implementado |
 | RF-04 | Destaque na home | CT-202 | `src/components/sections/BlogDestaque/` | Implementado |
 | RF-05 | FAQ | CT-202 | `src/components/sections/Faq/` | Implementado |
+| RF-06 | Portfólio | CT-003 | `src/app/portfolio/page.tsx` | Implementado |
+| RF-07 | Link do portfólio | CT-003 | `src/components/layout/Cabecalho/index.tsx` | Implementado |
 | RF-50 | Formulário | CT-100 | `src/components/sections/FormularioInicial/index.tsx` | Implementado |
 | RF-51 | Rota de lead | CT-100 | `src/app/api/lead/route.ts` | Implementado |
 | RF-52 | WhatsApp com mensagem | CT-101 | `src/lib/site.ts` | Implementado |

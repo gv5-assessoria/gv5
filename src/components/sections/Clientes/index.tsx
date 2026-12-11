@@ -4,6 +4,7 @@ useEffect,useRef,useState,TouchEvent
 }
 from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { linkWhatsApp } from "@/lib/site";
 import{
 animate,cubicBezier
@@ -449,5 +450,5 @@ indiceAtivo===CARDS_INICIAIS.length-1
 aria-label="Próximo case"><ChevronRight size={
 18
 }
-/></button></div></div></section>);
+/></button></div><div className={styles.areaPortfolio}><Link href="/portfolio" className={styles.linkPortfolio}>Ver portfólio completo<ChevronRight size={18}/></Link></div></div></section>);
 }

@@ -13,7 +13,6 @@ interface OpcoesAnimacao {
 export function useScrollAnimation<T extends HTMLElement>(opcoes: OpcoesAnimacao = {}) {
   const elementoRef = useRef<T>(null);
   const animacaoAtiva = useRef<boolean>(false);
-  const ticking = useRef<boolean>(false);
 
   const {
     distanciaY = 30,
@@ -35,8 +34,7 @@ export function useScrollAnimation<T extends HTMLElement>(opcoes: OpcoesAnimacao
         const node = alvo as HTMLElement;
         node.style.opacity = "0";
         node.style.transform = "translateY(" + distanciaY + "px) scale(" + escalaInicial + ")";
-        node.style.willChange = "opacity, transform";
-      });
+        node.style.willChange = "opacity, transform";      });
     };
     aplicarInicial();
 
@@ -50,6 +48,8 @@ export function useScrollAnimation<T extends HTMLElement>(opcoes: OpcoesAnimacao
         delay: stagger(atrasoStagger),
         duration: duracao,
         ease: curvaSuave,
+        // Solta a camada da GPU quando termina: no celular fraco, camada sobrando pesa na memória.
+        onComplete: () => alvos.forEach((alvo) => ((alvo as HTMLElement).style.willChange = "auto")),
       });
     };
 
@@ -59,33 +59,24 @@ export function useScrollAnimation<T extends HTMLElement>(opcoes: OpcoesAnimacao
       aplicarInicial();
     };
 
-    const checar = () => {
-      ticking.current = false;
-      const rect = el.getBoundingClientRect();
-      const alturaTela = window.innerHeight;
-      const entrou = rect.top < alturaTela * triggerRatio;
-      const saiu = rect.bottom < 0 || rect.top > alturaTela;
-
-      if (entrou && !animacaoAtiva.current) {
-        animar();
-      } else if (saiu && animacaoAtiva.current) {
-        resetar();
-      }
-    };
-
-    const agendar = () => {
-      if (ticking.current) return;
-      ticking.current = true;
-      requestAnimationFrame(checar);
-    };
-
-    checar();
-    window.addEventListener("scroll", agendar, { passive: true });
-    window.addEventListener("resize", agendar, { passive: true });
+    // IntersectionObserver em vez de ouvir a rolagem: o navegador avisa sozinho, sem custo a cada pixel rolado.
+    // Entra quando o topo do bloco passa da linha de `triggerRatio` da tela; reseta quando sai inteiro da tela.
+    const margemInferior = Math.round((1 - triggerRatio) * 100);
+    const observadorEntrada = new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting) animar();
+      },
+      { rootMargin: `0px 0px -${margemInferior}% 0px` }
+    );
+    const observadorSaida = new IntersectionObserver(([entrada]) => {
+      if (!entrada.isIntersecting) resetar();
+    });
+    observadorEntrada.observe(el);
+    observadorSaida.observe(el);
 
     return () => {
-      window.removeEventListener("scroll", agendar);
-      window.removeEventListener("resize", agendar);
+      observadorEntrada.disconnect();
+      observadorSaida.disconnect();
     };
   }, [distanciaY, atrasoStagger, duracao, escalaInicial, triggerRatio]);
 

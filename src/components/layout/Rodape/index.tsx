@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Logo from "@/components/layout/Logo";
 import { ArrowUpRight } from "lucide-react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import Link from "next/link";
@@ -14,13 +15,7 @@ export default function Rodape() {
       <div className="container">
         <div className={styles.gradePrincipal}>
           <div className={styles.colunaInstitucional}>
-            <Image
-              src="/logo.png"
-              alt="GV5 Assessoria"
-              width={90}
-              height={32}
-              className={styles.logoRodape}
-            />
+            <Logo className={styles.logoRodape} />
             <p className={styles.descricaoInstitucional}>
               Engenharia estratégica, tráfego de alta precisão e criatividade direcionada à geração de lucro e autoridade duradoura.
             </p>
@@ -39,6 +34,7 @@ export default function Rodape() {
             <div className={styles.tituloColuna}>Navegação</div>
             <a href="/#inicio" className={styles.linkItem}>Início</a>
             <a href="/#clientes" className={styles.linkItem}>Cases de Sucesso</a>
+            <Link href="/portfolio" className={styles.linkItem}>Portfólio</Link>
             <a href="/#metodo" className={styles.linkItem}>Nossa Metodologia</a>
             <a href="/#sobre" className={styles.linkItem}>Sobre a GV5</a>
           </div>

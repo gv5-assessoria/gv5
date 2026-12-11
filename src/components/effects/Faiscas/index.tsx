@@ -15,16 +15,29 @@ interface Particula {
   frequenciaOscilacao: number;
 }
 
+// Celular fraco (pouca memória ou poucos núcleos) ou quem pediu menos movimento: sem faíscas.
+function aparelhoFraco() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
+  const nav = navigator as Navigator & { deviceMemory?: number };
+  if (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) return true;
+  if (navigator.hardwareConcurrency !== undefined && navigator.hardwareConcurrency <= 4) return true;
+  return false;
+}
+
 export default function Faiscas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (aparelhoFraco()) {
+      canvas.style.display = "none";
+      return;
+    }
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animacaoId: number;
+    let animacaoId = 0;
     let largura = (canvas.width = window.innerWidth);
     let altura = (canvas.height = window.innerHeight);
 
@@ -35,7 +48,11 @@ export default function Faiscas() {
 
     window.addEventListener("resize", redimensionar);
 
-    const totalParticulas = window.innerWidth < 768 ? 36 : 64;
+    const celular = window.innerWidth < 768;
+    const totalParticulas = celular ? 18 : 48;
+    // No celular desenha a 30 quadros por segundo; no computador, a 60.
+    const intervalo = celular ? 1000 / 30 : 0;
+    const passo = celular ? 2 : 1;
     const particulas: Particula[] = [];
 
     // Cores incandescentes de alta emissão (ouro, fogo e carmim)
@@ -64,28 +81,35 @@ export default function Faiscas() {
       particulas.push(criarParticula(false));
     }
 
-    const animar = () => {
+    let ultimo = 0;
+    const animar = (agora: number) => {
+      animacaoId = requestAnimationFrame(animar);
+      if (intervalo && agora - ultimo < intervalo) return;
+      ultimo = agora;
+
       ctx.clearRect(0, 0, largura, altura);
       ctx.globalCompositeOperation = "lighter";
 
       for (let i = 0; i < particulas.length; i++) {
         const p = particulas[i];
 
-        p.y -= p.velocidadeY;
-        p.x += p.velocidadeX + Math.sin(p.vida * p.frequenciaOscilacao) * 0.35;
-        p.vida++;
+        p.y -= p.velocidadeY * passo;
+        p.x += (p.velocidadeX + Math.sin(p.vida * p.frequenciaOscilacao) * 0.35) * passo;
+        p.vida += passo;
 
         const progressoVida = p.vida / p.vidaMaxima;
         const fatorAlfa = Math.max(0, 1 - Math.pow(progressoVida, 1.4));
-        const alfaFinal = (p.opacidade * fatorAlfa).toFixed(3);
+        const alfa = p.opacidade * fatorAlfa;
 
+        // Halo: um círculo maior e transparente (bem mais barato que shadowBlur).
+        ctx.fillStyle = "rgba(255, 110, 30, " + (alfa * 0.25).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tamanho * 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = p.cor + alfa.toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.tamanho, 0, Math.PI * 2);
-        ctx.fillStyle = p.cor + alfaFinal + ")";
-
-        // Halo de brilho vívido
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "rgba(255, 110, 30, 0.85)";
         ctx.fill();
 
         if (p.vida >= p.vidaMaxima || p.y < -30) {
@@ -94,14 +118,25 @@ export default function Faiscas() {
       }
 
       ctx.globalCompositeOperation = "source-over";
-      animacaoId = requestAnimationFrame(animar);
     };
 
-    animar();
+    const iniciar = () => {
+      if (!animacaoId) animacaoId = requestAnimationFrame(animar);
+    };
+    const parar = () => {
+      cancelAnimationFrame(animacaoId);
+      animacaoId = 0;
+    };
+    // Aba escondida: para de desenhar.
+    const aoMudarVisibilidade = () => (document.hidden ? parar() : iniciar());
+    document.addEventListener("visibilitychange", aoMudarVisibilidade);
+
+    iniciar();
 
     return () => {
-      cancelAnimationFrame(animacaoId);
+      parar();
       window.removeEventListener("resize", redimensionar);
+      document.removeEventListener("visibilitychange", aoMudarVisibilidade);
     };
   }, []);
 

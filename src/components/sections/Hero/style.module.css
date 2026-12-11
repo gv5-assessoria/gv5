@@ -21,9 +21,7 @@ display:flex;
 align-items:center;
 }
 .iconeLogo{
-width:40px;
-height:auto;
-object-fit:contain;
+font-size:52px;
 }
 .tituloAutoridade{
 font-size:clamp(1.5rem,6vw,3.2rem);
@@ -58,7 +56,7 @@ font-size:0.86rem;
 letter-spacing:0.4px;
 width:100%;
 min-height:48px;
-box-shadow:0 6px 18px rgba(212,32,32,0.35);
+box-shadow:0 6px 18px rgba(237, 51, 64,0.35);
 }
 .colunaImagem{
 display:flex;
@@ -112,7 +110,7 @@ position:absolute;
 top:6px;
 left:-8%;
 width:116%;
-background:linear-gradient(90deg,#b01818,#d42020,#b01818);
+background:linear-gradient(90deg,#C41F2B,#ED3340,#C41F2B);
 color:var(--white);
 padding:7px 0;
 transform:rotate(1.8deg);
@@ -168,7 +166,7 @@ align-items:center;
 gap:20px;
 }
 .iconeLogo{
-width:50px;
+font-size:64px;
 }
 .tituloAutoridade{
 font-size:clamp(2rem,4.4vw,3.4rem);

@@ -23,7 +23,7 @@
   pointer-events: auto;
   width: 100%;
   max-width: 1140px;
-  background: rgba(10, 18, 30, 0.92);
+  background: rgba(17, 17, 18, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -53,9 +53,7 @@
 
 .imagemLogo {
   /* MOBILE: logo menor para header compacto */
-  height: 24px;
-  width: auto;
-  object-fit: contain;
+  font-size: 26px;
 }
 
 .navegacaoDesktop {
@@ -87,7 +85,7 @@
   display: none;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, #e52828, #b01818);
+  background: linear-gradient(135deg, #ED3340, #C41F2B);
   color: var(--white);
   padding: 9px 18px;
   border-radius: 9999px;
@@ -98,7 +96,7 @@
   letter-spacing: 0.4px;
   white-space: nowrap;
   min-height: 38px;
-  box-shadow: 0 4px 14px rgba(212, 32, 32, 0.35);
+  box-shadow: 0 4px 14px rgba(237, 51, 64, 0.35);
 }
 
 .botaoHamburguer {
@@ -145,7 +143,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: linear-gradient(135deg, #e52828, #b01818);
+  background: linear-gradient(135deg, #ED3340, #C41F2B);
   color: var(--white);
   padding: 13px;
   border-radius: 12px;
@@ -155,7 +153,68 @@
   text-transform: uppercase;
   letter-spacing: 0.4px;
   margin-top: 8px;
-  box-shadow: 0 6px 20px rgba(212, 32, 32, 0.4);
+  box-shadow: 0 6px 20px rgba(237, 51, 64, 0.4);
+}
+
+/* Link do portfólio: destaque vermelho com ponto aceso. */
+.linkPortfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 74, 86, 0.55);
+  background: rgba(237, 51, 64, 0.14);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.linkPortfolio:hover { background: rgba(237, 51, 64, 0.3); border-color: var(--red-light); }
+
+.pontoPortfolio {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red-light);
+  box-shadow: 0 0 0 3px rgba(255, 74, 86, 0.25);
+  flex-shrink: 0;
+}
+
+/* No celular, o portfólio aparece direto na barra, ao lado do menu. */
+.pilulaPortfolioMobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 74, 86, 0.55);
+  background: rgba(237, 51, 64, 0.16);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.linkPortfolioMobile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  background: rgba(237, 51, 64, 0.14);
+  border: 1px solid rgba(255, 74, 86, 0.45);
+}
+
+.seloNovo {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--white);
+  background: var(--red);
+  padding: 3px 8px;
+  border-radius: 9999px;
 }
 
 .mobile { top: 6px; }
@@ -163,10 +222,12 @@
 @media (min-width: 768px) {
   .envolturaFixa { top: 18px; padding: 0 24px; }
   .cabecalhoFlutuante { padding: 10px 24px; border-radius: 9999px; }
-  .imagemLogo { height: 38px; }
+  .imagemLogo { font-size: 34px; }
+  .logoArea { margin-right: 18px; }
   .botaoHamburguer { width: 42px; height: 42px; }
   .navegacaoDesktop { display: flex; }
   .botaoFaleConosco { display: inline-flex; }
   .botaoHamburguer { display: none; }
   .menuMobile { display: none; }
+  .pilulaPortfolioMobile { display: none; }
 }

@@ -54,9 +54,9 @@
 }
 
 .cardDestaque {
-  background: linear-gradient(160deg, rgba(20, 36, 60, 0.75), rgba(10, 18, 30, 0.9));
+  background: linear-gradient(160deg, rgba(34, 34, 35, 0.75), rgba(17, 17, 18, 0.9));
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 32, 32, 0.25);
+  border: 1px solid rgba(237, 51, 64, 0.25);
   border-radius: 12px;
   overflow: hidden;
   display: flex;

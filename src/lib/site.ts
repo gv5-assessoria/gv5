@@ -9,8 +9,8 @@ export const ATUALIZADO_EM = "09/11/2026";
 export const WHATSAPP = "5511989437638";
 export const WHATSAPP_EXIBICAO = "(11) 98943-7638";
 export const TELEFONE = "+55-11-98943-7638";
-// TODO: perfil do Instagram (o rodapé linka só "instagram.com", sem o @ da GV5).
-export const INSTAGRAM = "https://instagram.com";
+// Perfil @gv5assessoria (tirado do portfólio enviado em 11/12/2026).
+export const INSTAGRAM = "https://instagram.com/gv5assessoria";
 // TODO: e-mail de contato para pedidos de LGPD (não informado).
 export const EMAIL = "";
 // TODO: endereço da sede e cidade/região atendida, se forem aparecer (o texto da seção Quem Somos cita "o ABC").

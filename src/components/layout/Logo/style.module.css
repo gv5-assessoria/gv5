@@ -1,0 +1,10 @@
+/* Altura vem de quem usa (font-size/height no className); o nome fica com 70% da altura do ícone. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  height: 1em;
+}
+
+.icone { height: 100%; width: auto; display: block; }
+.nome { height: 70%; width: auto; display: block; }

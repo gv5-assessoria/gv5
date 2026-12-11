@@ -46,9 +46,9 @@
   flex-shrink: 0;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(212, 32, 32, 0.3);
+  border: 1px solid rgba(237, 51, 64, 0.3);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
-  background-color: rgba(13, 26, 46, 0.4);
+  background-color: rgba(24, 24, 25, 0.4);
   display: flex;
 }
 

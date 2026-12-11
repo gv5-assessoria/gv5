@@ -1,0 +1,55 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.reel { margin: 0; }
+
+.moldura {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1a1c;
+  aspect-ratio: 9 / 16;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 0;
+  background: #ed3340;
+  color: #f5f4f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.play:focus-visible { outline: 3px solid #f5f4f0; outline-offset: 3px; }
+
+.legenda {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+@media (min-width: 701px) {
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
+  .moldura { border-radius: 20px; }
+  .legenda { font-size: 15px; }
+}

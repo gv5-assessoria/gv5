@@ -126,17 +126,17 @@
   display: inline-block;
   background: linear-gradient(
     105deg,
-    #e52828 0%,
-    #ff3b3b 25%,
+    #ED3340 0%,
+    #FF4A56 25%,
     #ffffff 50%,
     #ff6633 75%,
-    #e52828 100%
+    #ED3340 100%
   );
   background-size: 240% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: varreduraLuzTexto 4s linear infinite, pulsarCalorTexto 2.8s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 16px rgba(229, 40, 40, 0.65));
+  filter: drop-shadow(0 0 16px rgba(237, 51, 64, 0.65));
 }
 
 @keyframes varreduraLuzTexto {
@@ -145,7 +145,7 @@
 }
 
 @keyframes pulsarCalorTexto {
-  0% { filter: drop-shadow(0 0 10px rgba(229, 40, 40, 0.45)); }
+  0% { filter: drop-shadow(0 0 10px rgba(237, 51, 64, 0.45)); }
   100% { filter: drop-shadow(0 0 24px rgba(255, 60, 30, 0.95)); }
 }
 
@@ -186,14 +186,14 @@
   background-color: var(--red);
   color: var(--white);
   flex-shrink: 0;
-  box-shadow: 0 0 0 0 rgba(212, 32, 32, 0.7);
+  box-shadow: 0 0 0 0 rgba(237, 51, 64, 0.7);
   animation: pulsarRadarIcone 2.2s infinite ease-out;
 }
 
 @keyframes pulsarRadarIcone {
-  0% { box-shadow: 0 0 0 0 rgba(212, 32, 32, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(212, 32, 32, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(212, 32, 32, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(237, 51, 64, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(237, 51, 64, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(237, 51, 64, 0); }
 }
 
 .botaoResultados {
@@ -206,7 +206,7 @@
   padding: 10px 16px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(14, 26, 43, 0.55);
+  background: rgba(24, 24, 25, 0.55);
   color: var(--white);
   font-size: 0.8rem;
   font-weight: 700;
@@ -217,7 +217,7 @@
 }
 
 .botaoResultados:hover {
-  background: rgba(25, 45, 74, 0.85);
+  background: rgba(42, 42, 43, 0.85);
   border-color: rgba(255, 255, 255, 0.35);
   transform: translateY(-2px);
 }
@@ -243,7 +243,7 @@
   transform: translate(-50%, -50%);
   background: radial-gradient(
     ellipse at center,
-    rgba(212, 32, 32, 0.22) 0%,
+    rgba(237, 51, 64, 0.22) 0%,
     rgba(255, 80, 20, 0.08) 40%,
     transparent 70%
   );
@@ -262,7 +262,7 @@
   width: 100%;
   position: relative;
   z-index: 1;
-  background: linear-gradient(145deg, rgba(16, 28, 48, 0.85) 0%, rgba(8, 15, 26, 0.94) 100%);
+  background: linear-gradient(145deg, rgba(27, 27, 28, 0.85) 0%, rgba(14, 14, 15, 0.94) 100%);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -270,7 +270,7 @@
   padding: 18px 15px 15px;
   box-shadow:
     0 24px 60px -12px rgba(0, 0, 0, 0.85),
-    0 0 35px -8px rgba(212, 32, 32, 0.2),
+    0 0 35px -8px rgba(237, 51, 64, 0.2),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
   overflow: hidden;
   isolation: isolate;
@@ -283,7 +283,7 @@
     from 0deg,
     transparent 0deg,
     transparent 280deg,
-    rgba(255, 51, 51, 0.2) 320deg,
+    rgba(255, 74, 86, 0.2) 320deg,
     rgba(255, 85, 30, 0.8) 350deg,
     rgba(255, 255, 255, 1) 360deg
   );
@@ -303,7 +303,7 @@
   position: absolute;
   inset: 1px;
   border-radius: 19px;
-  background: linear-gradient(155deg, rgba(14, 25, 42, 0.94) 0%, rgba(6, 12, 22, 0.98) 100%);
+  background: linear-gradient(155deg, rgba(24, 24, 25, 0.94) 0%, rgba(11, 11, 12, 0.98) 100%);
   z-index: -1;
 }
 
@@ -313,7 +313,7 @@
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 51, 51, 0.12),
+    rgba(255, 74, 86, 0.12),
     transparent 80%
   );
   z-index: -1;
@@ -363,12 +363,12 @@
   transition: all 0.2s ease;
 }
 
-.campoTexto::placeholder { color: rgba(200, 215, 230, 0.7); }
+.campoTexto::placeholder { color: rgba(212, 212, 213, 0.7); }
 
 .campoTexto:focus {
-  border-color: rgba(255, 51, 51, 0.65);
+  border-color: rgba(255, 74, 86, 0.65);
   background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 0 3px rgba(212, 32, 32, 0.25);
+  box-shadow: 0 0 0 3px rgba(237, 51, 64, 0.25);
 }
 
 .envolturaDropdown { position: relative; width: 100%; }
@@ -396,7 +396,7 @@
   border-color: rgba(255, 255, 255, 0.3);
 }
 
-.placeholderCor { color: rgba(200, 215, 230, 0.7); }
+.placeholderCor { color: rgba(212, 212, 213, 0.7); }
 .iconeSeta { color: rgba(255, 255, 255, 0.7); transition: transform 0.25s ease; flex-shrink: 0; }
 .iconeSetaGiro { transform: rotate(180deg); color: var(--white); }
 
@@ -407,7 +407,7 @@
   width: 100%;
   max-height: 200px;
   overflow-y: auto;
-  background: rgba(10, 18, 30, 0.95);
+  background: rgba(17, 17, 18, 0.95);
   backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
@@ -417,14 +417,14 @@
 }
 
 .itemOpcao { padding: 9px 11px; border-radius: 7px; font-size: 0.86rem; color: var(--gray-light); cursor: pointer; }
-.itemOpcao:hover { background: rgba(212, 32, 32, 0.25); color: var(--white); }
-.opcaoAtiva { background: rgba(212, 32, 32, 0.35); color: var(--white); font-weight: 700; }
+.itemOpcao:hover { background: rgba(237, 51, 64, 0.25); color: var(--white); }
+.opcaoAtiva { background: rgba(237, 51, 64, 0.35); color: var(--white); font-weight: 700; }
 
 .botaoSubmissao {
   width: 100%;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #e52828 0%, #b01818 100%);
+  background: linear-gradient(135deg, #ED3340 0%, #C41F2B 100%);
   color: var(--white);
   padding: 12px 10px;
   border: 1px solid rgba(255, 255, 255, 0.28);
@@ -439,13 +439,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(212, 32, 32, 0.4);
+  box-shadow: 0 8px 20px rgba(237, 51, 64, 0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .botaoSubmissao:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(212, 32, 32, 0.6);
+  box-shadow: 0 12px 28px rgba(237, 51, 64, 0.6);
 }
 
 .botaoSubmissao:disabled { opacity: 0.75; cursor: not-allowed; }
@@ -474,7 +474,7 @@
 .textoErro { color: #fca5a5; font-size: 0.78rem; font-weight: 700; text-align: center; }
 
 /* Aviso de privacidade embaixo do botão (LGPD) */
-.avisoPrivacidade { color: rgba(200, 215, 230, 0.75); font-size: 0.72rem; line-height: 1.4; text-align: center; }
+.avisoPrivacidade { color: rgba(212, 212, 213, 0.75); font-size: 0.72rem; line-height: 1.4; text-align: center; }
 .avisoPrivacidade a { color: var(--white); text-decoration: underline; }
 .avisoPrivacidade a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 
@@ -582,4 +582,38 @@
   .faixaCarrosselLogos { margin-top: 68px; padding: 28px 0 20px; }
   .trilhoLogos { gap: 80px; }
   .imagemClienteLogo { height: 68px; max-width: 200px; }
+}
+
+/* =====================================================================
+   MODO LEVE NO CELULAR (roda liso até em aparelho fraco, ex.: Galaxy J5)
+   Mantém o visual, mas tira o que custa caro para a GPU: blur na entrada
+   do texto, sombra pulsando, aura com blur e feixe girando sem parar.
+   ===================================================================== */
+@media (max-width: 899px) {
+  .linhaAnimada1,
+  .linhaAnimadaDestaque,
+  .linhaAnimada2,
+  .descricao,
+  .itemBeneficio,
+  .botaoResultados {
+    filter: none;
+    transition-property: opacity, transform;
+    will-change: auto;
+  }
+  .colunaTextosAtiva .linhaAnimada1,
+  .colunaTextosAtiva .linhaAnimadaDestaque,
+  .colunaTextosAtiva .linhaAnimada2,
+  .colunaTextosAtiva .descricao,
+  .colunaTextosAtiva .itemBeneficio,
+  .colunaTextosAtiva .botaoResultados { filter: none; }
+
+  .destaqueVermelho {
+    animation: varreduraLuzTexto 5s linear infinite;
+    filter: none;
+  }
+  .molduraIcone { animation: none; }
+  .auraFormulario { filter: none; animation: none; opacity: 0.7; }
+  .feixeBorda { animation-duration: 12s; }
+  .brilhoVarreduraBotao { display: none; }
+  .itemLogoCliente { transition: none; }
 }

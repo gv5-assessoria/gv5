@@ -39,7 +39,7 @@
 .destaqueBranco { color: var(--white); font-weight: 700; }
 
 .painelGrafico {
-  background-color: rgba(18, 33, 56, 0.75);
+  background-color: rgba(31, 31, 32, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
@@ -67,7 +67,7 @@
 }
 
 .abaPlanoAtiva {
-  background-color: rgba(212, 32, 32, 0.2);
+  background-color: rgba(237, 51, 64, 0.2);
   border-color: var(--red);
   color: var(--white);
 }
@@ -84,7 +84,7 @@
 }
 
 .cardMetrica {
-  background-color: rgba(25, 45, 74, 0.8);
+  background-color: rgba(42, 42, 43, 0.8);
   padding: 10px 4px;
   border-radius: 8px;
   text-align: center;

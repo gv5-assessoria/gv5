@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Logo from "@/components/layout/Logo";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import styles from "./style.module.css";
@@ -18,7 +19,7 @@ export default function Hero() {
         <div className={styles.gradeConteudo} ref={gradeRef}>
           <div className={styles.colunaTexto}>
             <div className={styles.blocoLogo}>
-              <Image src="/logo.png" alt="GV5 Assessoria" width={54} height={40} className={styles.iconeLogo} />
+              <Logo soIcone className={styles.iconeLogo} />
             </div>
             <h2 className={styles.tituloAutoridade}>
               Sua empresa precisa da <span className={styles.destaqueVermelho}>maior assessoria de marketing digital</span> do ABC!

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
+import Logo from "@/components/layout/Logo";
 import { Radio, TrendingUp, Droplet, RotateCw, Send, ArrowRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import styles from "./style.module.css";
@@ -66,13 +66,7 @@ export default function Metodo() {
             </div>
 
             <div className={styles.centroLogoGlow}>
-              <Image
-                src="/logo.png"
-                alt="GV5 Logo"
-                width={140}
-                height={100}
-                className={styles.imagemLogoCentro}
-              />
+              <Logo soIcone className={styles.imagemLogoCentro} />
             </div>
 
             <div className={styles.colunaLinhasDireita}>

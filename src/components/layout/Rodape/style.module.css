@@ -22,9 +22,7 @@
 }
 
 .logoRodape {
-  width: 78px;
-  height: auto;
-  object-fit: contain;
+  font-size: 30px;
 }
 
 .descricaoInstitucional {
@@ -40,7 +38,7 @@
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background-color: rgba(18, 33, 56, 0.8);
+  background-color: rgba(31, 31, 32, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--white);
   text-decoration: none;

@@ -31,7 +31,7 @@ Site da própria GV5 Assessoria (agência de marketing com foco em tráfego pago
 
 Feita antes do registro pelo [[indice-ui]]; o que existe no código:
 
-- Sistema de design: variáveis próprias no `:root` de `src/app/global.css` (vermelho `--red`, azul-marinho `--navy*`, cinzas; fonte do sistema). Não usa os tokens de [[tokens]].
+- Sistema de design (identidade nova desde 11/12/2026, igual ao portfólio): variáveis no `:root` de `src/app/global.css` — vermelho `#ED3340` (`--red`), pretos neutros (`--navy*`/`--black`, nomes mantidos), cinzas neutros; fontes Archivo Black (h1/h2) e Montserrat (texto) por `src/lib/fontes.ts`. Logo em vetor: `components/layout/Logo` (`soIcone` = só o 5). Não usa os tokens de [[tokens]].
 - Blocos e efeitos: cabeçalho flutuante que some ao rolar no celular, faíscas no fundo (`effects/Faiscas`), formulário com borda em feixe e spotlight no mouse, carrossel de logos, cases em carrossel com arraste, entrada ao rolar com anime.js (`hooks/useScrollAnimation`), botão flutuante de WhatsApp no rodapé.
 
 ## Exceções aos guias

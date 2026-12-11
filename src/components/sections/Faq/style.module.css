@@ -30,7 +30,7 @@
 .listaAcordeao { display: flex; flex-direction: column; gap: 8px; }
 
 .itemAcordeao {
-  background-color: rgba(18, 33, 56, 0.75);
+  background-color: rgba(31, 31, 32, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
@@ -57,7 +57,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: rgba(212, 32, 32, 0.2);
+  background-color: rgba(237, 51, 64, 0.2);
   color: var(--red-light);
   display: flex;
   align-items: center;

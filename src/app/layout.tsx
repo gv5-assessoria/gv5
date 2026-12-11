@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./global.css";
 import Consentimento from "@/components/layout/Consentimento";
 import { URL_SITE, ogPagina } from "@/lib/site";
+import { fonteTexto, fonteTitulo } from "@/lib/fontes";
 
-export const viewport: Viewport = { themeColor: "#09111c", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a0a0b", width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITE),
@@ -29,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${fonteTexto.variable} ${fonteTitulo.variable}`}>
       <body>
         {children}
         <Consentimento />

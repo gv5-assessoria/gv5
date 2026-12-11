@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Logo from "@/components/layout/Logo";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import styles from "./style.module.css";
@@ -80,19 +80,16 @@ export default function Cabecalho() {
       <header className={styles.cabecalhoFlutuante}>
         <div className={styles.conteudoInterno}>
           <Link href="/" className={styles.logoArea} onClick={fecharMenu}>
-            <Image
-              src="/logo.png"
-              alt="GV5 Assessoria"
-              width={105}
-              height={34}
-              priority
-              className={styles.imagemLogo}
-            />
+            <Logo className={styles.imagemLogo} />
           </Link>
 
           <nav className={styles.navegacaoDesktop}>
             <Link href="/" className={styles.linkNavegacao}>Início</Link>
             <a href="/#clientes" className={styles.linkNavegacao}>Clientes</a>
+            <Link href="/portfolio" className={`${styles.linkNavegacao} ${styles.linkPortfolio}`}>
+              <span className={styles.pontoPortfolio} aria-hidden="true" />
+              Portfólio
+            </Link>
             <a href="/#metodo" className={styles.linkNavegacao}>Método</a>
             <a href="/#servicos" className={styles.linkNavegacao}>Serviços</a>
             <Link href="/blog" className={styles.linkNavegacao}>Blog</Link>
@@ -100,6 +97,10 @@ export default function Cabecalho() {
           </nav>
 
           <div className={styles.areaAcao}>
+            <Link href="/portfolio" className={styles.pilulaPortfolioMobile} onClick={fecharMenu}>
+              <span className={styles.pontoPortfolio} aria-hidden="true" />
+              Portfólio
+            </Link>
             <a href="/#inicio" className={styles.botaoFaleConosco}>
               <span>Fale conosco</span>
               <ArrowUpRight size={15} />
@@ -119,6 +120,11 @@ export default function Cabecalho() {
         {menuAberto && (
           <nav className={styles.menuMobile}>
             <Link href="/" className={styles.linkMenuMobile} onClick={fecharMenu}>Início</Link>
+            <Link href="/portfolio" className={`${styles.linkMenuMobile} ${styles.linkPortfolioMobile}`} onClick={fecharMenu}>
+              <span className={styles.pontoPortfolio} aria-hidden="true" />
+              Portfólio
+              <span className={styles.seloNovo}>cases e vídeos</span>
+            </Link>
             <a href="/#clientes" className={styles.linkMenuMobile} onClick={fecharMenu}>Clientes</a>
             <a href="/#metodo" className={styles.linkMenuMobile} onClick={fecharMenu}>Método</a>
             <a href="/#servicos" className={styles.linkMenuMobile} onClick={fecharMenu}>Serviços</a>

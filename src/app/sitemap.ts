@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const maisRecente = posts[0]?.published_at ? new Date(posts[0].published_at) : ATUALIZACAO;
   return [
     { url: URL_SITE, lastModified: ATUALIZACAO, changeFrequency: "monthly", priority: 1 },
+    { url: `${URL_SITE}/portfolio`, lastModified: new Date("2026-12-11"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${URL_SITE}/blog`, lastModified: maisRecente, changeFrequency: "weekly", priority: 0.8 },
     ...posts.map((post) => ({
       url: `${URL_SITE}/blog/${post.slug}`,

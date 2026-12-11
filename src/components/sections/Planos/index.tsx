@@ -62,8 +62,8 @@ export default function Planos() {
               <svg viewBox="0 0 420 140" className={styles.svgCurva} preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="degradeCurva" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#d42020" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#d42020" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#ED3340" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#ED3340" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
                 <path d={dadosAtuais.pontos + " L 420 140 L 0 140 Z"} className={styles.gradienteArea} />
