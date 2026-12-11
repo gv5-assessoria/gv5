@@ -11,7 +11,7 @@ interface Particula {
   opacidade: number;
   vida: number;
   vidaMaxima: number;
-  cor: string;
+  corIndice: number;
   frequenciaOscilacao: number;
 }
 
@@ -64,6 +64,21 @@ export default function Faiscas() {
       "rgba(225, 25, 25, ",
     ];
 
+    // Um carimbo por cor, desenhado uma vez só (halo suave + núcleo).
+    const sprites = paletaCores.map((cor) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, cor + "1)");
+      grad.addColorStop(0.3, cor + "0.9)");
+      grad.addColorStop(0.36, "rgba(255, 110, 30, 0.3)");
+      grad.addColorStop(1, "rgba(255, 110, 30, 0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 32);
+      return c;
+    });
+
     const criarParticula = (iniciarEmbaixo: boolean = true): Particula => ({
       x: Math.random() * largura,
       y: iniciarEmbaixo ? altura + Math.random() * 40 : Math.random() * altura,
@@ -73,7 +88,7 @@ export default function Faiscas() {
       opacidade: Math.random() * 0.4 + 0.6,
       vida: 0,
       vidaMaxima: Math.random() * 240 + 160,
-      cor: paletaCores[Math.floor(Math.random() * paletaCores.length)],
+      corIndice: Math.floor(Math.random() * paletaCores.length),
       frequenciaOscilacao: Math.random() * 0.035 + 0.015,
     });
 
@@ -101,22 +116,17 @@ export default function Faiscas() {
         const fatorAlfa = Math.max(0, 1 - Math.pow(progressoVida, 1.4));
         const alfa = p.opacidade * fatorAlfa;
 
-        // Halo: um círculo maior e transparente (bem mais barato que shadowBlur).
-        ctx.fillStyle = "rgba(255, 110, 30, " + (alfa * 0.25).toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.tamanho * 3, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = p.cor + alfa.toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.tamanho, 0, Math.PI * 2);
-        ctx.fill();
+        // Faísca pré-desenhada (halo + núcleo) só é carimbada: um drawImage por partícula, sem montar caminho.
+        ctx.globalAlpha = alfa;
+        const r = p.tamanho * 3;
+        ctx.drawImage(sprites[p.corIndice], p.x - r, p.y - r, r * 2, r * 2);
 
         if (p.vida >= p.vidaMaxima || p.y < -30) {
           particulas[i] = criarParticula(true);
         }
       }
 
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
     };
 

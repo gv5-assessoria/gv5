@@ -126,6 +126,7 @@ filter:blur(26px);
 pointer-events:none;
 z-index:-1;
 animation:respirarGlow 4s ease-in-out infinite;
+will-change:transform,opacity;
 }
 @keyframes respirarGlow{
 0%,100%{
@@ -356,8 +357,7 @@ font-size:clamp(1.8rem,4vw,2.6rem);
 
 /* Modo leve no celular: o brilho atrás do card de CTA fica parado e sem blur (blur animado trava GPU fraca). */
 @media (max-width: 899px){
-.glowAtras{filter:none;animation:none;opacity:.7}
-.dicaInteracao{animation:none}
+.glowAtras{filter:none}
 }
 
 /* Link para a página /portfolio, embaixo dos cases. */

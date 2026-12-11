@@ -59,7 +59,7 @@
   .cabecalhoSecao { margin-bottom: 44px; }
   .tituloSecao { font-size: clamp(1.8rem, 4vw, 2.8rem); }
   .containerCarrossel { overflow: hidden; scroll-snap-type: none; padding: 20px 0; }
-  .trilhoCarrossel { animation: rolarBannersDesktop 38s linear infinite; gap: 24px; }
+  .trilhoCarrossel { animation: rolarBannersDesktop 38s linear infinite; gap: 24px; will-change: transform; }
   .trilhoCarrossel:hover { animation-play-state: paused; }
   .cardItem { width: 500px; border-radius: 16px; }
 }

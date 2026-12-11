@@ -29,15 +29,32 @@ html, body {
   overflow-x: clip;
   scroll-behavior: smooth;
   background-color: var(--black);
+  color: var(--white);
+  font-family: var(--fonte-principal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fundo com brilhos numa camada fixa própria: o navegador pinta uma vez e só desliza.
+   (Antes era background-attachment: fixed, que repinta a tela inteira a cada rolagem.) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     radial-gradient(circle at 50% -5%, rgba(237, 51, 64, 0.05) 0%, transparent 45%),
     radial-gradient(circle at 10% 30%, rgba(42, 42, 43, 0.16) 0%, transparent 45%),
     radial-gradient(circle at 90% 65%, rgba(237, 51, 64, 0.03) 0%, transparent 40%),
     linear-gradient(180deg, #0b0b0c 0%, #050506 100%);
-  background-attachment: fixed;
-  color: var(--white);
-  font-family: var(--fonte-principal);
-  -webkit-font-smoothing: antialiased;
+  transform: translateZ(0);
+}
+
+/* Sem desfoque de fundo em lugar nenhum: as faíscas mexem a cada quadro, e cada caixa com
+   backdrop-filter refazia o desfoque a cada quadro. Os fundos já são quase opacos (visual igual). */
+*, *::before, *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* Identidade GV5: títulos em Archivo Black (só tem um peso; sem negrito falso). */
@@ -55,11 +72,7 @@ h1, h2 {
    quase não muda.
    ===================================================================== */
 @media (max-width: 899px) {
-  html, body { background-attachment: scroll; }
-  *, *::before, *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
+  /* (desfoque de fundo já desligado em todas as telas, acima) */
 }
 
 /* Quem pediu menos movimento no sistema: sem animação contínua. */

@@ -122,6 +122,7 @@ z-index:2;
 display:flex;
 gap:18px;
 animation:rolarFaixa 20s linear infinite;
+will-change:transform;
 }
 .itemMetrica{
 font-weight:900;

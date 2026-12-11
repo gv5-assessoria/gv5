@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Versão do documento** | 1.3 |
+| **Versão do documento** | 1.4 |
 | **Data** | 11/12/2026 |
 | **Autor(es)** | Daniel (GV5 Assessoria) |
 | **Status** | Em revisão |
@@ -16,6 +16,7 @@
 | 1.1 | 09/11/2026 | Daniel | E-01/S01 obrigações do site: `/privacidade`, `/termos`, 404, `robots.txt` (com robôs de IA), `sitemap.xml` com os posts, `llms.txt`, canonical e Open Graph em todas as páginas e por post, imagem de compartilhamento e ícones em `public/essenciais/`, schema (ProfessionalService + FAQPage na home, BlogPosting + BreadcrumbList nos posts), blog renderizado no servidor com revalidação de 5 min e HTML sanitizado, "Leia também", banner de cookies + GTM após aceite, eventos `clique_whatsapp` e `envio_formulario` com UTM, UTM enviada junto do lead, headers de segurança/CSP, rodapé com links legais e âncoras absolutas, aviso de privacidade no formulário. Testado: `tsc`, `build`, CT-100 a CT-303 no `next start`. SQL: nenhum. |
 | 1.2 | 11/12/2026 | Daniel | E-02: página `/portfolio` (cases Lig-Lig, San Félix, Pierry Costela, IA da Dejoni e 7 vídeos, do `portfolio-gv5-site.zip`), link "Portfólio" no cabeçalho (desktop, pílula no celular e menu), rodapé, seção Clientes e sitemap. Modo leve para celular fraco (ex.: Galaxy J5): faíscas sem `shadowBlur`, 30 fps, desligadas em aparelho com ≤4 núcleos/≤2 GB ou menos movimento; sem `backdrop-filter` nem fundo fixo abaixo de 900 px; entrada ao rolar com IntersectionObserver; efeitos com blur/sombra pulsando parados no celular; imagens grandes reduzidas (lmPasteis 17 MB → 304 KB); vídeos recomprimidos em 480p (12,6 → 5,8 MB), só tocam na tela e não tocam sozinhos em aparelho fraco. Instagram preenchido (`@gv5assessoria`, P-03). Testado: `tsc`, `build`, prévia no celular e PC. SQL: nenhum. |
 | 1.3 | 11/12/2026 | Daniel | E-02: identidade nova no site todo (a do portfólio): fundo preto neutro no lugar do azul-marinho, vermelho `#ED3340`, Archivo Black nos títulos e Montserrat no texto (`src/lib/fontes.ts`, servidas pelo próprio site), logo em vetor (`components/layout/Logo`) no cabeçalho, rodapé, Hero e Método; `logo.png` e ícones de `public/essenciais/` refeitos com o 5 da marca. Verde do WhatsApp mantido. Testado: `tsc`, `build`, prévia no celular e PC. SQL: nenhum. |
+| 1.4 | 11/12/2026 | Daniel | Travamento no PC e no celular, mantendo as animações: fundo com brilhos numa camada fixa própria (saiu `background-attachment: fixed`, que repintava a tela a cada rolagem); `backdrop-filter` desligado em todas as telas (refazia o desfoque a cada quadro por causa das faíscas); faíscas carimbadas de imagem pronta; brilho do botão por `transform` (antes `left`); pulso do ícone por pseudo-elemento; texto vermelho sem sombra animada; camadas próprias (`will-change`) no feixe, aura, brilho dos cases e carrosséis. No celular as animações voltaram (só sem blur). Medido no site no ar antes: 77 fps, p95 21 ms neste PC. Testado: `tsc`, `build`, prévia PC. SQL: nenhum. |
 
 ---
 
@@ -255,7 +256,7 @@ Prioridade: Alta = conversão ou exigência legal; Média = SEO; Baixa = acabame
 | RNF-03 | Segurança | Limite de 5 envios por minuto por IP no formulário | `src/app/api/lead/route.ts:9-10` | Alta |
 | RNF-04 | Desempenho | Páginas estáticas com revalidação de 300 s (home, blog, sitemap) | `revalidate = 300` | Média |
 | RNF-05 | Confiabilidade | Falha ou vazio no Supabase não quebra a página: blog mostra estado vazio, destaque some | `src/integrations/supabase/client.ts:28-58` | Média |
-| RNF-07 | Desempenho | Roda liso em celular fraco (Galaxy J5): sem `backdrop-filter`/fundo fixo < 900 px, faíscas leves ou desligadas, animação ao rolar por IntersectionObserver, vídeos só tocam visíveis | `global.css` (modo leve), `effects/Faiscas`, `hooks/useScrollAnimation.ts`, `PortfolioVitrine` | Alta |
+| RNF-07 | Desempenho | Roda liso em PC e celular fraco (Galaxy J5): animações só por `transform`/`opacity`, sem `backdrop-filter` nem fundo fixo, faíscas leves ou desligadas, animação ao rolar por IntersectionObserver, vídeos só tocam visíveis | `global.css` (modo leve), `effects/Faiscas`, `hooks/useScrollAnimation.ts`, `PortfolioVitrine` | Alta |
 | RNF-06 | Acessibilidade | `lang="pt-BR"`, `aria-label` nos campos do formulário, foco visível nos componentes novos | `src/app/layout.tsx`, `FormularioInicial` | Baixa |
 
 ### 4.2 Conformidade com a LGPD
